@@ -1,0 +1,472 @@
+{
+  "info": {
+    "_postman_id": "312bf8e9-eb28-43d2-88d2-b0c373500815",
+    "name": "Students API for Variables",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53518522",
+    "_collection_link": "https://go.postman.co/collection/53518522-312bf8e9-eb28-43d2-88d2-b0c373500815?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET API",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\" ), () => {pm.response.to.have.status(200)};\r",
+              "pm.test(\"Cookies language is present\" ), () => {pm.expect(pm.cookies.has('language')).to.be.true};\r",
+              "pm.test(\"Response Time\" ), () => {pm.expect(pm.response.responseTime).to.be.below(100);};\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"Test data type of the response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Test array Properties\", () => {\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "pm.test(\"Validate JSON fields in response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student).to.have.property(\"id\");\r",
+              "        pm.expect(student).to.have.property(\"name\");\r",
+              "        pm.expect(student).to.have.property(\"age\");\r",
+              "        pm.expect(student).to.have.property(\"grade\");\r",
+              "        pm.expect(student).to.have.property(\"subjects\");\r",
+              "\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.grade).to.be.a(\"string\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "const schema = {\r",
+              "    type: \"array\",\r",
+              "    items: {\r",
+              "        type: \"object\",\r",
+              "        required: [\"id\", \"name\", \"age\", \"grade\", \"subjects\"],\r",
+              "        properties: {\r",
+              "            id: { type: \"string\" },\r",
+              "            name: { type: \"string\" },\r",
+              "            age: { type: \"number\" },\r",
+              "            grade: { type: \"string\" },\r",
+              "            subjects: {\r",
+              "                type: \"array\",\r",
+              "                items: { type: \"string\" }\r",
+              "            }\r",
+              "        }\r",
+              "    }\r",
+              "};\r",
+              "\r",
+              "pm.test(\"Schema is valid\", () => {\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url.qa.env}}{{url_2}}",
+          "host": [
+            "{{url.qa.env}}{{url_2}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Students Data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\" ), () => {pm.response.to.have.status(200)};\r",
+              "pm.test(\"Cookies language is present\" ), () => {pm.expect(pm.cookies.has('language')).to.be.true};\r",
+              "pm.test(\"Response Time\" ), () => {pm.expect(pm.response.responseTime).to.be.below(100);};\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"Test data type of the response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Test array Properties\", () => {\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "pm.test(\"Validate JSON fields in response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student).to.have.property(\"id\");\r",
+              "        pm.expect(student).to.have.property(\"name\");\r",
+              "        pm.expect(student).to.have.property(\"age\");\r",
+              "        pm.expect(student).to.have.property(\"grade\");\r",
+              "        pm.expect(student).to.have.property(\"subjects\");\r",
+              "\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.grade).to.be.a(\"string\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "const schema = {\r",
+              "    type: \"array\",\r",
+              "    items: {\r",
+              "        type: \"object\",\r",
+              "        required: [\"id\", \"name\", \"age\", \"grade\", \"subjects\"],\r",
+              "        properties: {\r",
+              "            id: { type: \"string\" },\r",
+              "            name: { type: \"string\" },\r",
+              "            age: { type: \"number\" },\r",
+              "            grade: { type: \"string\" },\r",
+              "            subjects: {\r",
+              "                type: \"array\",\r",
+              "                items: { type: \"string\" }\r",
+              "            }\r",
+              "        }\r",
+              "    }\r",
+              "};\r",
+              "\r",
+              "pm.test(\"Schema is valid\", () => {\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_global}}{{url_2}}",
+          "host": [
+            "{{url_global}}{{url_2}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\" ), () => {pm.response.to.have.status(200)};\r",
+              "pm.test(\"Cookies language is present\" ), () => {pm.expect(pm.cookies.has('language')).to.be.true};\r",
+              "pm.test(\"Response Time\" ), () => {pm.expect(pm.response.responseTime).to.be.below(100);};\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"Test data type of the response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Test array Properties\", () => {\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "pm.test(\"Validate JSON fields in response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student).to.have.property(\"id\");\r",
+              "        pm.expect(student).to.have.property(\"name\");\r",
+              "        pm.expect(student).to.have.property(\"age\");\r",
+              "        pm.expect(student).to.have.property(\"grade\");\r",
+              "        pm.expect(student).to.have.property(\"subjects\");\r",
+              "\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.grade).to.be.a(\"string\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "const schema = {\r",
+              "    type: \"array\",\r",
+              "    items: {\r",
+              "        type: \"object\",\r",
+              "        required: [\"id\", \"name\", \"age\", \"grade\", \"subjects\"],\r",
+              "        properties: {\r",
+              "            id: { type: \"string\" },\r",
+              "            name: { type: \"string\" },\r",
+              "            age: { type: \"number\" },\r",
+              "            grade: { type: \"string\" },\r",
+              "            subjects: {\r",
+              "                type: \"array\",\r",
+              "                items: { type: \"string\" }\r",
+              "            }\r",
+              "        }\r",
+              "    }\r",
+              "};\r",
+              "\r",
+              "pm.test(\"Schema is valid\", () => {\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 18,\r\n    \"grade\": \"12th\",\r\n    \"subjects\": [\r\n        \"Math\",\r\n        \"Physics\",\r\n        \"English\"\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_global}}{{url_2}}",
+          "host": [
+            "{{url_global}}{{url_2}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update new request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\" ), () => {pm.response.to.have.status(200)};\r",
+              "pm.test(\"Cookies language is present\" ), () => {pm.expect(pm.cookies.has('language')).to.be.true};\r",
+              "pm.test(\"Response Time\" ), () => {pm.expect(pm.response.responseTime).to.be.below(100);};\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"Test data type of the response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Test array Properties\", () => {\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "pm.test(\"Validate JSON fields in response\", () => {\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "    jsonData.forEach((student) => {\r",
+              "        pm.expect(student).to.have.property(\"id\");\r",
+              "        pm.expect(student).to.have.property(\"name\");\r",
+              "        pm.expect(student).to.have.property(\"age\");\r",
+              "        pm.expect(student).to.have.property(\"grade\");\r",
+              "        pm.expect(student).to.have.property(\"subjects\");\r",
+              "\r",
+              "        pm.expect(student.id).to.be.a(\"string\");\r",
+              "        pm.expect(student.name).to.be.a(\"string\");\r",
+              "        pm.expect(student.age).to.be.a(\"number\");\r",
+              "        pm.expect(student.grade).to.be.a(\"string\");\r",
+              "        pm.expect(student.subjects).to.be.an(\"array\");\r",
+              "        student.subjects.forEach((subject) => {\r",
+              "            pm.expect(subject).to.be.a(\"string\");\r",
+              "        });\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "const schema = {\r",
+              "    type: \"array\",\r",
+              "    items: {\r",
+              "        type: \"object\",\r",
+              "        required: [\"id\", \"name\", \"age\", \"grade\", \"subjects\"],\r",
+              "        properties: {\r",
+              "            id: { type: \"string\" },\r",
+              "            name: { type: \"string\" },\r",
+              "            age: { type: \"number\" },\r",
+              "            grade: { type: \"string\" },\r",
+              "            subjects: {\r",
+              "                type: \"array\",\r",
+              "                items: { type: \"string\" }\r",
+              "            }\r",
+              "        }\r",
+              "    }\r",
+              "};\r",
+              "\r",
+              "pm.test(\"Schema is valid\", () => {\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 17,\r\n    \"grade\": \"12th\",\r\n    \"subjects\": [\r\n        \"Math\",\r\n        \"Physics Wallah\",\r\n        \"English\"\r\n    ],\r\n    \"id\": \"4\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_global}}{{url_2}}/LNbt8XahYU0",
+          "host": [
+            "{{url_global}}{{url_2}}"
+          ],
+          "path": [
+            "LNbt8XahYU0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Data Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_global}}{{url_2}}/LNbt8XahYU0",
+          "host": [
+            "{{url_global}}{{url_2}}"
+          ],
+          "path": [
+            "LNbt8XahYU0"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_2",
+      "value": ""
+    }
+  ]
+}
